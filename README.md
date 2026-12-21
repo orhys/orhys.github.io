@@ -1,36 +1,26 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# orhys-portfolio-2
 
-## Getting Started
+Second version of Orhys Brown's portfolio. One static page built with Next.js (App Router, TypeScript, Tailwind CSS v4), made to deploy on Vercel.
 
-First, run the development server:
+## What's on the page
+
+- **Intro**: a station platform where the illustrated character walks in waving, steps forward and jumps. It stacks four cut-out poses (`public/illustration/pose-*.webp`) and swaps their opacity on a timeline. It plays once per browser tab and is skipped for deep links and `prefers-reduced-motion`. "Replay intro" in the nav plays it again.
+- **Hero**: the seated pose is drawn on a Three.js plane with a golden-angle disc blur shader (`src/components/HeroFigure.tsx`). It comes into focus as the intro lifts, tilts toward the pointer and blurs again as you scroll away. Without WebGL the still image stays.
+- **Stack, Selected work, The line so far, Get in touch**: copy lives in `src/content/site.ts`.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build   # the page prerenders as static
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Import the GitHub repo in Vercel. The defaults work: framework preset Next.js, root directory is the repo root, no environment variables.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Illustrations
+
+Generated with Weave (Nano Banana 3) from three reference photos, as one five-pose character sheet so the face and clothes stay consistent, then cut out on a shared baseline with a small Python script (background flood fill, per-figure masks). The source sheet and script live outside this repo.

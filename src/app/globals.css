@@ -22,7 +22,7 @@ body {
 /* The figure dissolves into the black: the legs melt away downwards, with a
    light vignette round the edges. */
 .figure {
-  --fade: linear-gradient(to bottom, #000 38%, transparent 94%), radial-gradient(95% 85% at 50% 32%, #000 55%, transparent 100%);
+  --fade: linear-gradient(to bottom, #000 26%, rgb(0 0 0 / 0.55) 58%, transparent 100%), radial-gradient(100% 90% at 50% 30%, #000 55%, transparent 100%);
   -webkit-mask-image: var(--fade);
   mask-image: var(--fade);
   -webkit-mask-composite: source-in;

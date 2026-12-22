@@ -19,8 +19,8 @@ export default function HomePage() {
             height={1100}
             loading="eager"
             fetchPriority="high"
-            sizes="220px"
-            className="figure mx-auto h-[min(46svh,440px)] w-auto"
+            sizes="300px"
+            className="figure mx-auto h-[min(66svh,640px)] w-auto"
           />
         </div>
 

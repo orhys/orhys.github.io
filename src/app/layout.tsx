@@ -3,7 +3,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Orhys Brown",
-  description: "Orhys Brown, Software Engineer in Brooklyn. I bring designs to life in code: design systems, and the checkout and listing flows where money changes hands.",
+  description: "Orhys Brown, Software Engineer in New York. I bring designs to life in code: design systems, and the checkout and listing flows where money changes hands.",
 };
 
 export const viewport: Viewport = {

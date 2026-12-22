@@ -1,5 +1,24 @@
-# Vue 3 + Vite
+# orhys-portfolio-2
 
-This template should help get you started developing with Vue 3 in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Orhys Brown's portfolio, dead simple: one screen with just the illustration, centred on black. It fades up on load. The handwritten greeting (`public/handwriting/hey-im-orhys.svg`, traced from a photo by `scripts/trace-handwriting.py`) is kept for later. Work, experience, stack and contact are still in `src/content/site.ts` but not on the page for now. Next.js (App Router, TypeScript, Tailwind CSS v4), published as a static site on GitHub Pages at https://orhys.github.io. No web fonts, no client-side JavaScript of its own.
 
-Learn more about IDE Support for Vue in the [Vue Docs Scaling up Guide](https://vuejs.org/guide/scaling-up/tooling.html#ide-support).
+- Page: `src/app/page.tsx`
+- Copy: `src/content/site.ts` (facts from orhys.com v1)
+- Image: `public/illustration/pose-0.webp`, generated with Weave from reference photos and cut out
+
+## Run it
+
+```bash
+npm install
+npm run dev     # http://localhost:3000
+npm run lint
+npm run build   # the page prerenders as static
+```
+
+## Deploy (GitHub Pages)
+
+The site is a static export (`output: "export"` in `next.config.ts`): `npm run build` writes plain HTML, CSS and JS to `out/`. Every push to `main` runs `.github/workflows/deploy.yml`, which builds and publishes `out/` to https://orhys.github.io. You can also run it by hand from the Actions tab.
+
+One-time setup: Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+
+Static-export limits: no image optimisation (images are served as they are, so keep them small), no server code, and `cacheComponents` / `partialPrefetching` stay off.

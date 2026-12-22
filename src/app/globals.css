@@ -19,16 +19,6 @@ body {
   outline-offset: 2px;
 }
 
-/* The figure dissolves into the black: the legs melt away downwards, with a
-   light vignette round the edges. */
-.figure {
-  --fade: linear-gradient(to bottom, #000 26%, rgb(0 0 0 / 0.55) 58%, transparent 100%), radial-gradient(100% 90% at 50% 30%, #000 55%, transparent 100%);
-  -webkit-mask-image: var(--fade);
-  mask-image: var(--fade);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
-}
-
 /* Things rise and fade in on load, one after another (--d is the delay). */
 .fade-up {
   animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
@@ -39,17 +29,6 @@ body {
     opacity: 0;
     transform: translateY(12px);
   }
-}
-
-/* Text fades out into the bottom edge of the screen as it scrolls. */
-body::after {
-  content: "";
-  position: fixed;
-  inset-inline: 0;
-  bottom: 0;
-  height: 4.5rem;
-  background: linear-gradient(to top, #000 15%, transparent);
-  pointer-events: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

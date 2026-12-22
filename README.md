@@ -1,6 +1,6 @@
 # orhys-portfolio-2
 
-Orhys Brown's portfolio, dead simple: one screen. The illustration is centred, fading into the black, with the name on its left and a short intro on its right (stacked on phones). Everything fades up on load. Work, experience, stack and contact are still in `src/content/site.ts` but not on the page for now. Next.js (App Router, TypeScript, Tailwind CSS v4), deployed on Vercel. No web fonts, no client-side JavaScript of its own.
+Orhys Brown's portfolio, dead simple: one screen. The illustration is centred, with the name on its left and a short intro on its right (stacked on phones). Everything fades up on load. Work, experience, stack and contact are still in `src/content/site.ts` but not on the page for now. Next.js (App Router, TypeScript, Tailwind CSS v4), deployed on Vercel. No web fonts, no client-side JavaScript of its own.
 
 - Page: `src/app/page.tsx`
 - Copy: `src/content/site.ts` (facts from orhys.com v1)

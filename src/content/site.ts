@@ -4,8 +4,8 @@ export const about = {
   name: "Orhys Brown",
   greeting: "Hey, I’m Orhys.",
   role: "Software Engineer",
-  place: "New York, NY",
-  // Follows the handwritten greeting and the "Software Engineer · New York, NY" line.
+  place: "New York",
+  // Follows the handwritten greeting and the "Software Engineer · New York" line.
   statement: "I bring designs to life in code: design systems that keep a product consistent, and the checkout and listing flows where money changes hands.",
   body: "I came to code after eleven years on the railroad. Off the clock, I’m automating everything I can and browsing classic cars I probably shouldn’t buy.",
 };

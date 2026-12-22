@@ -1,6 +1,6 @@
 # orhys-portfolio-2
 
-Orhys Brown's portfolio, dead simple: one screen, centred. On desktop the text hangs just under the illustration's raised elbow and the two are centred together as one group: "HEY, I’M ORHYS." in Orhys's own handwriting (traced from a photo to `public/handwriting/hey-im-orhys.svg` by `scripts/trace-handwriting.py`), then role and place ("Software Engineer · New York, NY"), then a short intro. On phones and tablets the text sits under the figure. Everything fades up on load. Work, experience, stack and contact are still in `src/content/site.ts` but not on the page for now. Next.js (App Router, TypeScript, Tailwind CSS v4), deployed on Vercel. No web fonts, no client-side JavaScript of its own.
+Orhys Brown's portfolio, dead simple: one screen, centred. On desktop the text hangs just under the illustration's raised elbow and the two are centred together as one group: "HEY, I’M ORHYS." in Orhys's own handwriting (traced from a photo to `public/handwriting/hey-im-orhys.svg` by `scripts/trace-handwriting.py`), then role and place ("Software Engineer · New York"), then a short intro. On phones and tablets the text sits under the figure. Everything fades up on load. Work, experience, stack and contact are still in `src/content/site.ts` but not on the page for now. Next.js (App Router, TypeScript, Tailwind CSS v4), deployed on Vercel. No web fonts, no client-side JavaScript of its own.
 
 - Page: `src/app/page.tsx`
 - Copy: `src/content/site.ts` (facts from orhys.com v1)

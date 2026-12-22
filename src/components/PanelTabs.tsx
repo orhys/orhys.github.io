@@ -18,6 +18,7 @@ export function PanelTabs({
 }) {
   const [index, setIndex] = useState(0);
   const scroller = useRef<HTMLDivElement>(null);
+  const tabRow = useRef<HTMLDivElement>(null);
 
   // Keep the selected tab in step with the scroll position.
   useEffect(() => {
@@ -37,24 +38,34 @@ export function PanelTabs({
     };
   }, []);
 
+  // Show page i. If the panel is still down (only the tab row peeking),
+  // also slide it up so the tab row sits just under the navbar; otherwise
+  // the switch would happen off-screen and the tap would look dead.
   const go = (i: number) => {
     const el = scroller.current;
     if (!el) return;
-    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    el.scrollTo({
-      left: i * el.clientWidth,
-      behavior: calm ? "auto" : "smooth",
-    });
+    const behavior = window.matchMedia("(prefers-reduced-motion: reduce)")
+      .matches
+      ? "auto"
+      : "smooth";
+    el.scrollTo({ left: i * el.clientWidth, behavior });
     setIndex(i);
+    const row = tabRow.current;
+    if (row) {
+      const bar = document.querySelector("header")?.offsetHeight ?? 0;
+      const top = row.getBoundingClientRect().top;
+      if (top > bar + 1) {
+        window.scrollTo({ top: window.scrollY + top - bar, behavior });
+      }
+    }
   };
 
   return (
     <>
       {/* Exactly --peek tall: the strip that shows above the fold, tabs centred in it. */}
-      <div className="flex h-[var(--peek)] items-center">
+      <div ref={tabRow} className="flex h-[var(--peek)] items-center">
         <Tabs
           value={index}
-          onChange={(_, i: number) => go(i)}
           aria-label={label}
           textColor="inherit"
           sx={{
@@ -62,9 +73,12 @@ export function PanelTabs({
             "& .MuiTabs-indicator": { backgroundColor: "#fff", height: "1px" },
           }}
         >
-          {panels.map((p) => (
+          {panels.map((p, i) => (
             <Tab
               key={p.id}
+              // onClick, not Tabs' onChange: tapping the tab already selected
+              // (About, at first) must still raise the panel.
+              onClick={() => go(i)}
               id={`tab-${p.id}`}
               aria-controls={`panel-${p.id}`}
               label={p.label}

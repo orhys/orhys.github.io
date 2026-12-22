@@ -22,9 +22,16 @@ export default function HomePage() {
         />
       </div>
 
-      <div className="fade-up md:order-1 md:text-right" style={delay(0.15)}>
+      {/* Left of the figure on desktop; last on phones. */}
+      <div className="fade-up order-3 md:order-1 md:text-right" style={delay(0.3)}>
+        <p className={muted}>{about.role}</p>
+        <p className={muted}>{about.place}</p>
+      </div>
+
+      {/* Right of the figure: the greeting, then the intro. */}
+      <div className="fade-up order-2 md:order-3 md:max-w-[20rem]" style={delay(0.15)}>
         {/* Orhys's own handwriting, traced from a photo (scripts/trace-handwriting.py). */}
-        <h1 className="mb-4">
+        <h1 className="mb-5">
           <Image
             src="/handwriting/hey-im-orhys.svg"
             alt={about.greeting}
@@ -32,14 +39,9 @@ export default function HomePage() {
             height={318}
             unoptimized
             loading="eager"
-            className="inline-block h-11 w-auto md:h-[3.25rem]"
+            className="h-11 w-auto md:h-12"
           />
         </h1>
-        <p className={muted}>{about.role}</p>
-        <p className={muted}>{about.place}</p>
-      </div>
-
-      <div className="fade-up md:order-3 md:max-w-[19rem]" style={delay(0.3)}>
         <p>{about.statement}</p>
         <p className={`mt-3 ${muted}`}>{about.body}</p>
       </div>

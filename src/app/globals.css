@@ -1,15 +1,19 @@
+/* Layer order: Material UI's styles (@layer mui) sit above Tailwind's base
+   reset and below its utilities, so utility classes can override MUI. */
+@layer theme, base, mui, components, utilities;
 @import "tailwindcss";
 
 :root {
   color-scheme: dark;
 }
 
-/* System font, one size, white on black. */
+/* IBM Plex Mono Light (layout.tsx), one size, white on black. */
 body {
   margin: 0;
   background: #000;
   color: #fff;
-  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-weight: 300;
   font-size: 15px;
   line-height: 1.6;
 }
@@ -22,6 +26,124 @@ body {
 /* Hero size: the figure's height. */
 :root {
   --fh: min(66svh, 640px);
+}
+
+/* Parallax overlay. The hero is sticky; HeroParallax sets --p (0 at the top,
+   1 after one screen of scrolling). The figure drifts up 10svh, shrinks 8%
+   and dims as the About overlay scrolls over it at full speed. */
+.hero-figure {
+  transform: translate3d(0, calc(var(--p, 0) * -10svh), 0) scale(calc(1 - var(--p, 0) * 0.08));
+  opacity: calc(1 - var(--p, 0) * 0.3);
+  will-change: transform, opacity;
+}
+
+/* The About panel: translucent black with a blur, so the figure shows
+   faintly through it. Its tab row is exactly --peek tall and is the part
+   that peeks above the fold, so the tabs sit centred in that strip on any
+   screen. */
+:root {
+  --peek: 4.5rem;
+}
+.about-overlay {
+  margin-top: calc(var(--peek) * -1);
+  /* See-through: a light tint (30% behind the labels, 50% from about 12rem
+     down, behind the paragraphs and project list) and a soft 7px blur, so
+     the figure stays visible as it drifts up behind the text. */
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.3) 0,
+    rgba(0, 0, 0, 0.5) 12rem,
+    rgba(0, 0, 0, 0.5) 100%
+  );
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 28px 28px 0 0;
+}
+
+/* The panel's sideways pages: swipe or scroll, no visible scrollbar. */
+/* SectionNav's row of jump links. --bar is the navbar's height (set from JS;
+   these are MUI's Toolbar heights until then). Once the row sticks under
+   the navbar it turns solid black, like the navbar, so text scrolling
+   under the two never shows through. */
+:root {
+  --bar: 56px;
+}
+@media (min-width: 600px) {
+  :root {
+    --bar: 64px;
+  }
+}
+.section-nav {
+  transition: background-color 0.2s, border-color 0.2s;
+  border-bottom: 1px solid transparent;
+}
+.section-nav[data-stuck] {
+  background: #000;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+.section-nav-bar {
+  transition: transform 0.3s ease, width 0.3s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-nav-bar {
+    transition: none;
+  }
+}
+
+/* Hand-drawn swipe-up hint (SwipeHint.tsx). Each stroke has pathLength 1, so
+   a dash of 1 offset by 1 is hidden and offset 0 is fully drawn. One 2.6s
+   loop: the shaft draws (0-30%), the head draws (25-45%), the arrow holds,
+   nudges up and fades (70-100%). It fades out as the page scrolls. */
+.swipe-hint {
+  opacity: calc(1 - var(--p, 0) * 5);
+}
+.swipe-hint-arrow {
+  animation: swipe-hint-rise 2.6s ease-in-out infinite;
+}
+.swipe-hint-shaft,
+.swipe-hint-head {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+/* Full shorthand on each: a shorthand without a name gets dropped. */
+.swipe-hint-shaft {
+  animation: swipe-hint-draw-shaft 2.6s ease-out infinite;
+}
+.swipe-hint-head {
+  animation: swipe-hint-draw-head 2.6s ease-out infinite;
+}
+@keyframes swipe-hint-draw-shaft {
+  0% { stroke-dashoffset: 1; }
+  30%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes swipe-hint-draw-head {
+  0%, 25% { stroke-dashoffset: 1; }
+  45%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes swipe-hint-rise {
+  0%, 70% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+/* "Swipe up" on touch screens, "Scroll" with a mouse or trackpad. */
+.swipe-word-mouse {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .swipe-word-touch {
+    display: none;
+  }
+  .swipe-word-mouse {
+    display: inline;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swipe-hint-arrow,
+  .swipe-hint-shaft,
+  .swipe-hint-head {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
 }
 
 /* Things rise and fade in on load, one after another (--d is the delay). */

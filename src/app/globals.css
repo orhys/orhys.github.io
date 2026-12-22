@@ -1,158 +1,43 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f1ede3;
-  --ink: #111111;
-  --mute: #55524a;
-  --rule: #d9d3c4;
-  --signal: #ffc629;
-  --platform: #2b2a27;
-  --wall: #f1ede3;
-  --glow: transparent;
-  color-scheme: light;
+  color-scheme: dark;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #16150f;
-    --ink: #f1ede3;
-    --mute: #b9b3a4;
-    --rule: #3a372e;
-    --platform: #0c0b08;
-    --wall: #3b382f;
-    /* The illustration wears black: a soft light behind it keeps the outline readable. */
-    --glow: rgba(241, 237, 227, 0.16);
-    color-scheme: dark;
-  }
-}
-
-@theme inline {
-  --color-paper: var(--paper);
-  --color-ink: var(--ink);
-  --color-mute: var(--mute);
-  --color-rule: var(--rule);
-  --color-signal: var(--signal);
-  --font-sans: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
-}
-
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: 80px;
-}
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
+/* System font, one size, white on black. */
 body {
-  background: var(--paper);
-  color: var(--ink);
-  overflow-x: clip;
+  margin: 0;
+  background: #000;
+  color: #fff;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
 }
 
 :focus-visible {
-  outline: 3px solid var(--signal);
-  outline-offset: 3px;
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 
-/* ---------- Intro: station platform, frame-swapped poses ---------- */
-.intro {
-  position: fixed;
-  inset: 0;
-  z-index: 50;
-  overflow: hidden;
-  background: var(--wall);
-  transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1);
-  /* Safety net: if the script never runs, the overlay leaves on its own. */
-  animation: intro-failsafe 0.9s 8s forwards;
+/* Hero size: the figure's height. */
+:root {
+  --fh: min(66svh, 640px);
 }
-html[data-intro="play"] .intro {
-  animation: none;
+
+/* Things rise and fade in on load, one after another (--d is the delay). */
+.fade-up {
+  animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0s);
 }
-html[data-intro="skip"] .intro,
-.intro[data-done] {
-  display: none;
-}
-.intro[data-leaving] {
-  transform: translateY(-102%);
-}
-@keyframes intro-failsafe {
-  to {
-    transform: translateY(-102%);
-    visibility: hidden;
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
   }
 }
+
 @media (prefers-reduced-motion: reduce) {
-  .intro {
-    display: none;
+  .fade-up {
+    animation: none;
   }
-}
-
-.intro-wall {
-  position: absolute;
-  inset: 0 0 22svh;
-  background-image: repeating-linear-gradient(90deg, transparent 0 119px, var(--rule) 119px 121px),
-    repeating-linear-gradient(0deg, transparent 0 59px, var(--rule) 59px 61px);
-}
-.intro-platform {
-  position: absolute;
-  inset: auto 0 0;
-  height: 22svh;
-  background: var(--platform);
-}
-.intro-platform::before {
-  /* Yellow tactile strip along the platform edge. */
-  content: "";
-  position: absolute;
-  inset: 0 0 auto;
-  height: clamp(18px, 3svh, 30px);
-  background: radial-gradient(circle, #c99a10 32%, transparent 36%) 0 0 / 14px 14px, var(--signal);
-}
-.intro-guy {
-  position: absolute;
-  bottom: calc(22svh - 6px);
-  left: 50%;
-  height: min(52svh, 520px);
-  aspect-ratio: 423 / 1000;
-  transform: translateX(-50%);
-  transform-origin: 50% 100%;
-  will-change: transform;
-}
-.intro-guy img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 0.12s;
-}
-.intro-guy img[data-on] {
-  opacity: 1;
-}
-.intro-shade {
-  position: absolute;
-  bottom: calc(22svh - 14px);
-  left: 50%;
-  width: min(16svh, 150px);
-  height: 18px;
-  margin-left: max(-8svh, -75px);
-  border-radius: 50%;
-  background: rgba(0, 0, 0, 0.25);
-  will-change: transform, opacity;
-}
-
-/* ---------- Hero figure ---------- */
-.hero-stage {
-  background: radial-gradient(closest-side, var(--glow), transparent);
-}
-.hero-stage canvas {
-  opacity: 0;
-  transition: opacity 0.4s;
-}
-.hero-stage[data-gl] canvas {
-  opacity: 1;
-}
-.hero-stage[data-gl] .hero-still {
-  opacity: 0;
 }

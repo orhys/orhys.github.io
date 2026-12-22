@@ -24,22 +24,64 @@ body {
   --fh: min(66svh, 640px);
 }
 
-/* Pointer parallax (src/components/Parallax.tsx sets --px / --py, -1 to 1).
-   The figure shifts toward the mouse and turns slightly in 3D; the stage's
-   perspective gives the depth. Zero when the variables are unset. */
+/* Parallax scene (src/components/Parallax.tsx sets --px / --py, -1 to 1, on
+   .parallax-scene; both layers inherit them). The figure shifts toward the
+   input and turns slightly in 3D; the giant name behind it drifts the other
+   way, so the figure reads as floating in front. Zero when unset. */
+.parallax-scene {
+  display: grid;
+  place-items: center;
+  padding: 6svh 1.5rem;
+}
+.parallax-scene > * {
+  grid-area: 1 / 1;
+}
 .parallax-stage {
   perspective: 1100px;
 }
-.parallax {
+.parallax-figure {
   transform:
     translate3d(calc(var(--px, 0) * 18px), calc(var(--py, 0) * 12px), 0)
     rotateY(calc(var(--px, 0) * 9deg))
     rotateX(calc(var(--py, 0) * -6deg));
   will-change: transform;
 }
+
+/* Giant outlined name: thin white outline, no fill, behind the figure. Sized
+   to span most of the width; capped by height on short, wide windows. */
+.parallax-name {
+  font-size: min(24vw, 40svh);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.28);
+  white-space: nowrap;
+  user-select: none;
+  pointer-events: none;
+  transform: translate3d(calc(var(--px, 0) * -40px), calc(var(--py, 0) * -24px), 0);
+  will-change: transform;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .parallax {
+  .parallax-figure,
+  .parallax-name {
     transform: none;
+  }
+}
+
+/* The name fades in on load (no rise, so it doesn't fight the parallax). */
+.fade-in {
+  animation: fade-in 1.2s ease both;
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
   }
 }
 

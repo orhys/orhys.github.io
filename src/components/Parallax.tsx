@@ -2,9 +2,11 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-// Parallax: the figure eases toward an input with a small 3D tilt and shift.
-// It writes two CSS variables, --px and --py (each -1 to 1, 0 = centre), and
-// globals.css turns them into the transform. Inputs:
+// Parallax: a scene whose layers ease toward an input. It writes two CSS
+// variables on its own element, --px and --py (each -1 to 1, 0 = centre);
+// the layers inside inherit them and globals.css turns them into transforms
+// (the figure leans toward the input, the name behind drifts the other way).
+// Inputs:
 //   - Mouse: follows the pointer; back to centre when it leaves the window.
 //   - Finger: follows a finger while it is on the screen; back on release.
 //   - Phone tilt: follows changes in how the phone is held, where the browser
@@ -12,7 +14,7 @@ import { useEffect, useRef, type ReactNode } from "react";
 //     only gives it after a permission prompt, which we don't show, so iPhones
 //     get the finger alone.
 // A finger on the screen beats tilt. Reduced motion turns it all off.
-export function Parallax({ children }: { children: ReactNode }) {
+export function Parallax({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -111,7 +113,7 @@ export function Parallax({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <div ref={ref} className="parallax">
+    <div ref={ref} className={className}>
       {children}
     </div>
   );

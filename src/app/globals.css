@@ -48,6 +48,14 @@ body {
   border-radius: 28px 28px 0 0;
 }
 
+/* The panel's sideways pages: swipe or scroll, no visible scrollbar. */
+.panel-scroller {
+  scrollbar-width: none;
+}
+.panel-scroller::-webkit-scrollbar {
+  display: none;
+}
+
 /* Things rise and fade in on load, one after another (--d is the delay). */
 .fade-up {
   animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;

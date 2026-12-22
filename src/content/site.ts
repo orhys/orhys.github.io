@@ -2,6 +2,7 @@
 
 export const about = {
   name: "Orhys Brown",
+  greeting: "Hey, I’m Orhys.",
   role: "Software Engineer, Frontend",
   place: "Brooklyn, NY",
   statement: "I’m a frontend engineer at Hemmings, where I own the design system and the checkout and listing flows.",

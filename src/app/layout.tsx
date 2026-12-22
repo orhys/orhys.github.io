@@ -1,5 +1,9 @@
 import type { Metadata, Viewport } from "next";
+import { Caveat } from "next/font/google";
 import "./globals.css";
+
+// Handwritten display font, used only for the greeting.
+const hand = Caveat({ variable: "--ff-hand", subsets: ["latin"], weight: "600" });
 
 export const metadata: Metadata = {
   title: "Orhys Brown",
@@ -12,7 +16,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="antialiased">
+    <html lang="en" className={`${hand.variable} antialiased`}>
       <body>{children}</body>
     </html>
   );

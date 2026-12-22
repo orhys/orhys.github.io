@@ -23,7 +23,7 @@ export default function HomePage() {
       </div>
 
       <div className="fade-up md:order-1 md:text-right" style={delay(0.15)}>
-        <h1 className="text-lg font-semibold">{about.name}</h1>
+        <h1 className="mb-2 font-[family-name:var(--ff-hand)] text-[2.75rem] leading-none font-semibold md:text-[3.25rem]">{about.greeting}</h1>
         <p className={muted}>{about.role}</p>
         <p className={muted}>{about.place}</p>
       </div>

@@ -5,7 +5,8 @@ import { about } from "@/content/site";
 
 // The figure, centred, in front of a big solid "ORHYS". The page is tall and the
 // scene is pinned while it scrolls: the figure rises while the name sinks, so
-// the layers separate (depth). The mouse, a finger or phone tilt also move the
+// the layers separate (depth); a fade to black covers the bottom of the
+// scene, so the figure rises out of it. The mouse, a finger or phone tilt also move the
 // two layers in opposite directions.
 // (The handwritten greeting is kept in public/handwriting/ for later.)
 export default function HomePage() {
@@ -30,6 +31,7 @@ export default function HomePage() {
             />
           </div>
         </div>
+        <div aria-hidden="true" className="scene-fade" />
       </Parallax>
     </main>
   );

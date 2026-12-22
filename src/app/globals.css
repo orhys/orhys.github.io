@@ -72,6 +72,16 @@ body {
   will-change: transform;
 }
 
+/* Fade to black over the bottom of the scene, in front of both layers: the
+   legs dissolve into the dark, and scrolling lifts the figure out of it. */
+.scene-fade {
+  position: absolute;
+  inset: 0;
+  grid-area: auto; /* not the grid cell: cover the whole scene, padding too */
+  background: linear-gradient(to bottom, transparent 50%, #000 88%);
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .parallax-figure,
   .parallax-name {

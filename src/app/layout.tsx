@@ -1,9 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat } from "next/font/google";
+import { Covered_By_Your_Grace } from "next/font/google";
 import "./globals.css";
 
-// Handwritten display font, used only for the greeting.
-const hand = Caveat({ variable: "--ff-hand", subsets: ["latin"], weight: "600" });
+// Handwritten capitals for the greeting. A stand-in until it can be traced from Orhys's own handwriting.
+const hand = Covered_By_Your_Grace({ variable: "--ff-hand", subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
   title: "Orhys Brown",

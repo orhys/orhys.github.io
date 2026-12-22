@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { TypePicker } from "@/components/TypePicker";
 import { about, contact, experience, stack, work } from "@/content/site";
 
 const label = "mb-4 text-sm text-white/45";
@@ -6,9 +7,16 @@ const link = "underline decoration-white/30 underline-offset-4 transition-colors
 
 export default function HomePage() {
   return (
-    <div className="lg:grid lg:grid-cols-2">
-      {/* Image: top of the page on phones, fixed in the left half on desktop. */}
-      <div className="flex h-[62svh] items-end justify-center pt-10 lg:sticky lg:top-0 lg:h-svh lg:items-center lg:pt-0">
+    <>
+      {/* Opening screen: the name first, the illustration beside it. */}
+      <section className="relative h-svh min-h-[560px] overflow-hidden">
+        <div className="relative z-10 px-[6vw] pt-[9svh]">
+          <h1 className="name">
+            <span className="n1">Orhys</span>
+            <span className="n2">Brown<span className="caret" aria-hidden="true" /></span>
+          </h1>
+          <p className="mt-6 text-white/60 md:text-lg">{about.role} · {about.place}</p>
+        </div>
         <Image
           src="/illustration/pose-0.webp"
           alt="Illustration of Orhys Brown in a black crewneck, walking and waving"
@@ -16,19 +24,15 @@ export default function HomePage() {
           height={1100}
           loading="eager"
           fetchPriority="high"
-          sizes="(max-width: 1024px) 40vw, 30vw"
-          className="h-[92%] w-auto lg:h-[78svh]"
+          sizes="(max-width: 1024px) 45vw, 30vw"
+          className="absolute bottom-0 z-20 h-[52svh] w-auto [@media(max-height:640px)_and_(max-width:1023px)]:h-[46svh] max-lg:left-1/2 max-lg:-translate-x-1/2 lg:right-[7vw] lg:h-[84svh]"
         />
-      </div>
+      </section>
 
-      <main className="mx-auto w-full max-w-[560px] px-6 pt-12 pb-20 lg:flex lg:min-h-svh lg:flex-col lg:justify-center lg:px-10 lg:py-24">
-        <header>
-          <h1 className="text-3xl font-semibold tracking-tight">{about.name}</h1>
-          <p className="mt-1 text-white/60">{about.role} · {about.place}</p>
-          <p className="mt-6 text-lg leading-relaxed text-white/85">{about.intro}</p>
-        </header>
+      <main className="mx-auto w-full max-w-[640px] px-6 pt-20 pb-32">
+        <p className="text-xl leading-relaxed text-white/85">{about.intro}</p>
 
-        <section className="mt-14" aria-labelledby="work">
+        <section className="mt-16" aria-labelledby="work">
           <h2 id="work" className={label}>Work</h2>
           <ul className="divide-y divide-white/10 border-y border-white/10">
             {work.map((w) => (
@@ -49,7 +53,7 @@ export default function HomePage() {
           </ul>
         </section>
 
-        <section className="mt-14" aria-labelledby="experience">
+        <section className="mt-16" aria-labelledby="experience">
           <h2 id="experience" className={label}>Experience</h2>
           <ul className="space-y-3">
             {experience.map((e) => (
@@ -61,12 +65,12 @@ export default function HomePage() {
           </ul>
         </section>
 
-        <section className="mt-14" aria-labelledby="stack">
+        <section className="mt-16" aria-labelledby="stack">
           <h2 id="stack" className={label}>Stack</h2>
           <p className="text-white/85">{stack.join(", ")}</p>
         </section>
 
-        <section className="mt-14" aria-labelledby="contact">
+        <section className="mt-16" aria-labelledby="contact">
           <h2 id="contact" className={label}>Contact</h2>
           <p className="flex flex-wrap gap-x-6 gap-y-2">
             <a href={`mailto:${contact.email}`} className={link}>{contact.email}</a>
@@ -81,6 +85,8 @@ export default function HomePage() {
 
         <footer className="mt-20 text-sm text-white/35">© 2026 {about.name}</footer>
       </main>
-    </div>
+
+      <TypePicker />
+    </>
   );
 }

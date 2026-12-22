@@ -62,11 +62,15 @@ body {
   position: absolute;
   inset: 0;
   grid-area: auto; /* not the grid cell: cover the whole scene, padding too */
+  /* The figure's waist sits about 49% down at the top of the page (36% at
+     the bottom of the scroll): the fade starts just above it, is about half
+     dark at the waist and nearly black from mid-thigh down. */
   background: linear-gradient(
     to bottom,
-    transparent 30%,
-    rgba(0, 0, 0, 0.55) 60%,
-    #000 88%
+    transparent 28%,
+    rgba(0, 0, 0, 0.45) 45%,
+    rgba(0, 0, 0, 0.85) 60%,
+    #000 76%
   );
   pointer-events: none;
 }

@@ -1,21 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f1ede3;
-  /* The illustration wears black: a soft light behind it keeps the outline readable in dark mode. */
-  --glow: transparent;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --paper: #16150f;
-    --glow: rgba(241, 237, 227, 0.16);
-    color-scheme: dark;
-  }
+  color-scheme: dark;
 }
 
 body {
   margin: 0;
-  background: radial-gradient(closest-side, var(--glow), transparent) center / min(90vw, 700px) min(90svh, 900px) no-repeat, var(--paper);
+  background: #000;
 }

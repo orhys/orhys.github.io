@@ -7,7 +7,7 @@ import { about, work } from "@/content/site";
 // slides over it at normal speed while the figure drifts up slowly behind it
 // (HeroParallax). The overlay's top edge peeks above the fold; it is one
 // navbar (4rem) shorter than the screen, so it stops just below the bar.
-// Inside it, About and Selected work sit side by side: swipe or scroll
+// Inside it, About and Selected works sit side by side: swipe or scroll
 // sideways, or use the tabs (PanelTabs).
 // (The handwritten greeting is kept in public/handwriting/ for later.)
 export default function HomePage() {
@@ -32,10 +32,10 @@ export default function HomePage() {
         </div>
       </HeroParallax>
 
-      <section aria-label="About and selected work" className="about-overlay relative min-h-[calc(100svh-4rem)] px-6 pb-24 sm:px-10">
+      <section aria-label="About and selected works" className="about-overlay relative min-h-[calc(100svh-4rem)] px-6 pb-24 sm:px-10">
         <div className="mx-auto max-w-xl">
           <PanelTabs
-            label="About and selected work"
+            label="About and selected works"
             panels={[
               {
                 id: "about",
@@ -54,7 +54,7 @@ export default function HomePage() {
               },
               {
                 id: "work",
-                label: "Selected work",
+                label: "Selected works",
                 content: (
                   <ul className="divide-y divide-white/10 border-y border-white/10">
                     {work.map((w) => (

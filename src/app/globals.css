@@ -28,6 +28,26 @@ body {
   --fh: min(66svh, 640px);
 }
 
+/* Parallax overlay. The hero is sticky; HeroParallax sets --p (0 at the top,
+   1 after one screen of scrolling). The figure drifts up 10svh, shrinks 8%
+   and dims as the About overlay scrolls over it at full speed. */
+.hero-figure {
+  transform: translate3d(0, calc(var(--p, 0) * -10svh), 0) scale(calc(1 - var(--p, 0) * 0.08));
+  opacity: calc(1 - var(--p, 0) * 0.6);
+  will-change: transform, opacity;
+}
+
+/* The About panel: translucent black with a blur, so the figure shows
+   faintly through it; rounded top edge that peeks 8svh above the fold. */
+.about-overlay {
+  margin-top: -8svh;
+  background: rgba(0, 0, 0, 0.72);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 28px 28px 0 0;
+}
+
 /* Things rise and fade in on load, one after another (--d is the delay). */
 .fade-up {
   animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;

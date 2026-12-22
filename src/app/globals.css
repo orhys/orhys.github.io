@@ -24,10 +24,13 @@ body {
   --fh: min(66svh, 640px);
 }
 
-/* Parallax scene (src/components/Parallax.tsx sets --px / --py, -1 to 1, on
-   .parallax-scene; both layers inherit them). The figure shifts toward the
-   input and turns slightly in 3D; the giant name behind it drifts the other
-   way, so the figure reads as floating in front. Zero when unset. */
+/* Parallax scene (src/components/Parallax.tsx sets --px / --py, -1 to 1, and
+   --sy, scroll 0 to 1, on .parallax-scene; both layers inherit them).
+   Pointer/finger/tilt: the figure shifts toward the input and turns slightly
+   in 3D; the name behind drifts the other way.
+   Scroll: the scene is pinned (sticky) while the tall page scrolls; the
+   figure rises 13svh while the name sinks 4svh, so the layers pull apart
+   (the figure's head stays in view at the bottom). Zero when unset. */
 .parallax-scene {
   display: grid;
   place-items: center;
@@ -41,25 +44,31 @@ body {
 }
 .parallax-figure {
   transform:
-    translate3d(calc(var(--px, 0) * 18px), calc(var(--py, 0) * 12px), 0)
+    translate3d(
+      calc(var(--px, 0) * 18px),
+      calc(var(--py, 0) * 12px - var(--sy, 0) * 13svh),
+      0
+    )
     rotateY(calc(var(--px, 0) * 9deg))
     rotateX(calc(var(--py, 0) * -6deg));
   will-change: transform;
 }
 
-/* Giant outlined name: thin white outline, no fill, behind the figure. Sized
-   to span most of the width; capped by height on short, wide windows. */
+/* Big solid name behind the figure. Capped by height on short, wide windows. */
 .parallax-name {
-  font-size: min(24vw, 40svh);
+  font-size: min(16vw, 26svh);
   font-weight: 800;
   line-height: 1;
   letter-spacing: -0.02em;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.28);
+  color: #fff;
   white-space: nowrap;
   user-select: none;
   pointer-events: none;
-  transform: translate3d(calc(var(--px, 0) * -40px), calc(var(--py, 0) * -24px), 0);
+  transform: translate3d(
+    calc(var(--px, 0) * -40px),
+    calc(var(--py, 0) * -24px + var(--sy, 0) * 4svh),
+    0
+  );
   will-change: transform;
 }
 

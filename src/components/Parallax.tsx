@@ -13,6 +13,8 @@ import { useEffect, useRef, type ReactNode } from "react";
 //     gives motion data without asking (Android, over HTTPS). iPhone Safari
 //     only gives it after a permission prompt, which we don't show, so iPhones
 //     get the finger alone.
+//   - Scroll: --sy goes from 0 at the top of the page to 1 at the bottom, so
+//     layers can move at different speeds as the page scrolls.
 // A finger on the screen beats tilt. Reduced motion turns it all off.
 export function Parallax({ children, className }: { children: ReactNode; className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -85,8 +87,26 @@ export function Parallax({ children, className }: { children: ReactNode; classNa
         angle === 90 ? [fb, -lr] : angle === 270 || angle === -90 ? [-fb, lr] : [lr, fb];
       if (!touching) aim(tiltX, tiltY);
     };
-    const onCalm = () => aim(0, 0);
+    // Scroll progress, 0 at the top to 1 at the bottom (once per frame).
+    let scrollFrame = 0;
+    const writeScroll = () => {
+      scrollFrame = 0;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const sy = calm.matches || max <= 0 ? 0 : Math.min(1, Math.max(0, window.scrollY / max));
+      el.style.setProperty("--sy", sy.toFixed(4));
+    };
+    const onScroll = () => {
+      if (!scrollFrame) scrollFrame = requestAnimationFrame(writeScroll);
+    };
+    writeScroll();
 
+    const onCalm = () => {
+      aim(0, 0);
+      writeScroll();
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
     window.addEventListener("pointermove", onMouse, { passive: true });
     document.documentElement.addEventListener("pointerleave", onLeave);
     window.addEventListener("blur", onBlur);
@@ -100,6 +120,9 @@ export function Parallax({ children, className }: { children: ReactNode; classNa
     calm.addEventListener("change", onCalm);
     return () => {
       cancelAnimationFrame(frame);
+      cancelAnimationFrame(scrollFrame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
       window.removeEventListener("pointermove", onMouse);
       document.documentElement.removeEventListener("pointerleave", onLeave);
       window.removeEventListener("blur", onBlur);

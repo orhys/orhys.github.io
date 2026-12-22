@@ -3,14 +3,16 @@ import type { CSSProperties } from "react";
 import { Parallax } from "@/components/Parallax";
 import { about } from "@/content/site";
 
-// The figure, centred, in front of a giant outlined "ORHYS". Parallax moves the
-// two layers in opposite directions with the mouse, a finger or phone tilt.
+// The figure, centred, in front of a big solid "ORHYS". The page is tall and the
+// scene is pinned while it scrolls: the figure rises while the name sinks, so
+// the layers separate (depth). The mouse, a finger or phone tilt also move the
+// two layers in opposite directions.
 // (The handwritten greeting is kept in public/handwriting/ for later.)
 export default function HomePage() {
   return (
-    <main className="grid min-h-svh overflow-hidden">
+    <main className="h-[200svh] overflow-x-clip">
       <h1 className="sr-only">{about.name}</h1>
-      <Parallax className="parallax-scene">
+      <Parallax className="parallax-scene sticky top-0 h-svh">
         <span aria-hidden="true" className="parallax-name fade-in">
           ORHYS
         </span>

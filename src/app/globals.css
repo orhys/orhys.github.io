@@ -61,6 +61,61 @@ body {
   display: none;
 }
 
+/* Hand-drawn swipe-up hint (SwipeHint.tsx). Each stroke has pathLength 1, so
+   a dash of 1 offset by 1 is hidden and offset 0 is fully drawn. One 2.6s
+   loop: the shaft draws (0-30%), the head draws (25-45%), the arrow holds,
+   nudges up and fades (70-100%). It fades out as the page scrolls. */
+.swipe-hint {
+  opacity: calc(1 - var(--p, 0) * 5);
+}
+.swipe-hint-arrow {
+  animation: swipe-hint-rise 2.6s ease-in-out infinite;
+}
+.swipe-hint-shaft,
+.swipe-hint-head {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+/* Full shorthand on each: a shorthand without a name gets dropped. */
+.swipe-hint-shaft {
+  animation: swipe-hint-draw-shaft 2.6s ease-out infinite;
+}
+.swipe-hint-head {
+  animation: swipe-hint-draw-head 2.6s ease-out infinite;
+}
+@keyframes swipe-hint-draw-shaft {
+  0% { stroke-dashoffset: 1; }
+  30%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes swipe-hint-draw-head {
+  0%, 25% { stroke-dashoffset: 1; }
+  45%, 100% { stroke-dashoffset: 0; }
+}
+@keyframes swipe-hint-rise {
+  0%, 70% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+/* "Swipe up" on touch screens, "Scroll" with a mouse or trackpad. */
+.swipe-word-mouse {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  .swipe-word-touch {
+    display: none;
+  }
+  .swipe-word-mouse {
+    display: inline;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swipe-hint-arrow,
+  .swipe-hint-shaft,
+  .swipe-hint-head {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+}
+
 /* Things rise and fade in on load, one after another (--d is the delay). */
 .fade-up {
   animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;

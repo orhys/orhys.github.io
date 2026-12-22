@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { HeroParallax } from "@/components/HeroParallax";
 import { PanelTabs } from "@/components/PanelTabs";
+import { SwipeHint } from "@/components/SwipeHint";
 import { about, work } from "@/content/site";
 
 // The figure, pinned and centred. Scrolling brings up an About overlay that
@@ -30,6 +31,7 @@ export default function HomePage() {
             />
           </div>
         </div>
+        <SwipeHint className="absolute right-6 bottom-[calc(var(--peek)+1.25rem)] text-white/70 sm:right-10" />
       </HeroParallax>
 
       <section aria-label="About and selected works" className="about-overlay relative min-h-[calc(100svh-4rem)] px-6 pb-24 sm:px-10">

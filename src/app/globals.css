@@ -24,29 +24,6 @@ body {
   --fh: min(66svh, 640px);
 }
 
-/* Scroll parallax, vertical only (src/components/Parallax.tsx sets --sy,
-   scroll 0 to 1, on .parallax-scene). The scene is pinned (sticky) while the
-   tall page scrolls and the figure rises 13svh (its head stays in view at
-   the bottom). Zero when unset. */
-.parallax-scene {
-  display: grid;
-  place-items: center;
-  padding: 6svh 1.5rem;
-}
-.parallax-scene > * {
-  grid-area: 1 / 1;
-}
-.parallax-figure {
-  transform: translate3d(0, calc(var(--sy, 0) * -13svh), 0);
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .parallax-figure {
-    transform: none;
-  }
-}
-
 /* Things rise and fade in on load, one after another (--d is the delay). */
 .fade-up {
   animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;

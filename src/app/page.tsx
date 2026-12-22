@@ -37,8 +37,7 @@ export default function HomePage() {
               className="h-11 w-auto lg:h-12"
             />
           </h1>
-          <p className={`mb-4 ${muted}`}>{about.role} · {about.place}</p>
-          <p>{about.statement}</p>
+          <p className={muted}>{about.role} · {about.place}</p>
         </div>
       </div>
     </main>

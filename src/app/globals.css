@@ -62,7 +62,12 @@ body {
   position: absolute;
   inset: 0;
   grid-area: auto; /* not the grid cell: cover the whole scene, padding too */
-  background: linear-gradient(to bottom, transparent 50%, #000 88%);
+  background: linear-gradient(
+    to bottom,
+    transparent 30%,
+    rgba(0, 0, 0, 0.55) 60%,
+    #000 88%
+  );
   pointer-events: none;
 }
 

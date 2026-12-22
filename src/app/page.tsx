@@ -32,7 +32,7 @@ export default function HomePage() {
         </div>
       </HeroParallax>
 
-      <section aria-label="About and selected work" className="about-overlay relative min-h-[calc(100svh-4rem)] px-6 pt-8 pb-24 sm:px-10">
+      <section aria-label="About and selected work" className="about-overlay relative min-h-[calc(100svh-4rem)] px-6 pb-24 sm:px-10">
         <div className="mx-auto max-w-xl">
           <PanelTabs
             label="About and selected work"

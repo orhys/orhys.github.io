@@ -38,9 +38,14 @@ body {
 }
 
 /* The About panel: translucent black with a blur, so the figure shows
-   faintly through it; rounded top edge that peeks 8svh above the fold. */
+   faintly through it. Its tab row is exactly --peek tall and is the part
+   that peeks above the fold, so the tabs sit centred in that strip on any
+   screen. */
+:root {
+  --peek: 4.5rem;
+}
 .about-overlay {
-  margin-top: -8svh;
+  margin-top: calc(var(--peek) * -1);
   background: rgba(0, 0, 0, 0.72);
   -webkit-backdrop-filter: blur(18px);
   backdrop-filter: blur(18px);

@@ -5,8 +5,9 @@ export const about = {
   greeting: "Hey, I’m Orhys.",
   role: "Software Engineer, Frontend",
   place: "Brooklyn, NY",
-  statement: "I’m a frontend engineer at Hemmings, where I own the design system and the checkout and listing flows.",
-  body: "I came to software after more than a decade on the railroad. When I’m not shipping UI, I’m automating all aspects of my life or browsing classic cars I probably shouldn’t buy.",
+  // Reads straight on from the handwritten greeting: "Hey, I'm Orhys. Frontend engineer at Hemmings. ..."
+  statement: "Frontend engineer at Hemmings. I look after the design system every page is built on, and the listing and checkout flows where money changes hands.",
+  body: "I came to code after eleven years on the railroad. Off the clock, I’m automating everything I can and browsing classic cars I probably shouldn’t buy.",
 };
 
 export const work = [

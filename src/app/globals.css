@@ -19,6 +19,23 @@ body {
   outline-offset: 2px;
 }
 
+/* Hero sizes: the figure's height and width (the image is 512 × 1100). */
+:root {
+  --fh: min(66svh, 640px);
+  --fw: calc(var(--fh) * 512 / 1100);
+}
+
+/* Desktop: the text sits beside the figure but is pulled left and down so it
+   starts just under the raised elbow (about 34% down) and clear of the torso
+   (about 62% across), at 70% / 36% of the figure's box. Figure and text are
+   one row, so the page centres them together. */
+@media (width >= 64rem) {
+  .under-elbow {
+    margin-left: calc(var(--fw) * -0.3);
+    margin-top: calc(var(--fh) * 0.36);
+  }
+}
+
 /* Things rise and fade in on load, one after another (--d is the delay). */
 .fade-up {
   animation: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;

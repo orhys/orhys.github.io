@@ -5,13 +5,13 @@ import { about } from "@/content/site";
 const muted = "text-white/50";
 const delay = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 
-// The whole page is the hero: the figure centred, the text hanging just under the
-// raised elbow (desktop) or straight under the figure (phones and tablets).
+// The whole page is the hero: the figure with the text hanging just under its raised
+// elbow, centred together (desktop); on phones and tablets the text sits under the figure.
 export default function HomePage() {
   return (
     <main className="grid min-h-svh place-items-center px-6 py-[6svh]">
-      <div className="relative flex flex-col items-center lg:block">
-        <div className="fade-up" style={delay(0)}>
+      <div className="flex flex-col items-center lg:flex-row lg:items-start">
+        <div className="fade-up shrink-0" style={delay(0)}>
           <Image
             src="/illustration/pose-0.webp"
             alt="Illustration of Orhys Brown in a black crewneck, walking and waving"
@@ -20,16 +20,11 @@ export default function HomePage() {
             loading="eager"
             fetchPriority="high"
             sizes="300px"
-            className="h-[min(66svh,640px)] w-auto"
+            className="h-[var(--fh)] w-auto"
           />
         </div>
 
-        {/* Under the elbow: in the figure's box, the elbow sits about 34% down and the
-            torso's right edge about 62% across, so the text starts at 70% / 36%. */}
-        <div
-          className="fade-up mt-5 w-[min(22rem,calc(100vw-3rem))] lg:absolute lg:top-[36%] lg:left-[70%] lg:mt-0 lg:w-[20rem]"
-          style={delay(0.15)}
-        >
+        <div className="under-elbow fade-up relative mt-5 w-[min(22rem,calc(100vw-3rem))] lg:w-[20rem]" style={delay(0.15)}>
           {/* Orhys's own handwriting, traced from a photo (scripts/trace-handwriting.py). */}
           <h1 className="mb-4">
             <Image

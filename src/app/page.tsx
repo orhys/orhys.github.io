@@ -2,7 +2,6 @@ import Image from "next/image";
 import type { CSSProperties } from "react";
 import { about } from "@/content/site";
 
-const muted = "text-white/50";
 const delay = (s: number) => ({ "--d": `${s}s` }) as CSSProperties;
 
 // The whole page is the hero: the figure with the text hanging just under its raised
@@ -26,7 +25,7 @@ export default function HomePage() {
 
         <div className="under-elbow fade-up relative mt-5 w-[min(22rem,calc(100vw-3rem))] lg:w-[20rem]" style={delay(0.15)}>
           {/* Orhys's own handwriting, traced from a photo (scripts/trace-handwriting.py). */}
-          <h1 className="mb-2">
+          <h1 className="mb-3">
             <Image
               src="/handwriting/hey-im-orhys.svg"
               alt={about.greeting}
@@ -37,7 +36,6 @@ export default function HomePage() {
               className="h-11 w-auto lg:h-12"
             />
           </h1>
-          <p className={`mb-4 ${muted}`}>{about.role} · {about.place}</p>
           <p>{about.statement}</p>
         </div>
       </div>

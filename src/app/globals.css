@@ -1,3 +1,6 @@
+/* Layer order: Material UI's styles (@layer mui) sit above Tailwind's base
+   reset and below its utilities, so utility classes can override MUI. */
+@layer theme, base, mui, components, utilities;
 @import "tailwindcss";
 
 :root {

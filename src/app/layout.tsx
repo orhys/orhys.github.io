@@ -1,4 +1,8 @@
 import type { Metadata, Viewport } from "next";
+import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
+import { ThemeProvider } from "@mui/material/styles";
+import { Navbar } from "@/components/Navbar";
+import theme from "@/theme";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,7 +18,17 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className="antialiased">
-      <body>{children}</body>
+      <body>
+        {/* Material UI: styles go in @layer mui (see globals.css), so Tailwind
+            utilities still win; the cache provider writes them into the
+            prerendered HTML. */}
+        <AppRouterCacheProvider options={{ enableCssLayer: true }}>
+          <ThemeProvider theme={theme}>
+            <Navbar />
+            {children}
+          </ThemeProvider>
+        </AppRouterCacheProvider>
+      </body>
     </html>
   );
 }

@@ -25,10 +25,9 @@ body {
 }
 
 /* Scroll parallax, vertical only (src/components/Parallax.tsx sets --sy,
-   scroll 0 to 1, on .parallax-scene; both layers inherit it). The scene is
-   pinned (sticky) while the tall page scrolls; the figure rises 13svh while
-   the name sinks 4svh, so the layers pull apart (the figure's head stays in
-   view at the bottom). Zero when unset. */
+   scroll 0 to 1, on .parallax-scene). The scene is pinned (sticky) while the
+   tall page scrolls and the figure rises 13svh (its head stays in view at
+   the bottom). Zero when unset. */
 .parallax-scene {
   display: grid;
   place-items: center;
@@ -42,58 +41,9 @@ body {
   will-change: transform;
 }
 
-/* Big solid name behind the figure. Capped by height on short, wide windows. */
-.parallax-name {
-  font-size: min(16vw, 26svh);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  color: #fff;
-  white-space: nowrap;
-  user-select: none;
-  pointer-events: none;
-  transform: translate3d(0, calc(var(--sy, 0) * 4svh), 0);
-  will-change: transform;
-}
-
-/* Fade to black over the bottom of the scene, in front of both layers: the
-   legs dissolve into the dark, and scrolling lifts the figure out of it. */
-.scene-fade {
-  position: absolute;
-  inset: 0;
-  grid-area: auto; /* not the grid cell: cover the whole scene, padding too */
-  /* The figure's waist sits about 49% down at the top of the page (36% at
-     the bottom of the scroll): the fade starts just above it, is about half
-     dark at the waist and nearly black from mid-thigh down. */
-  background: linear-gradient(
-    to bottom,
-    transparent 28%,
-    rgba(0, 0, 0, 0.45) 45%,
-    rgba(0, 0, 0, 0.85) 60%,
-    #000 76%
-  );
-  pointer-events: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .parallax-figure,
-  .parallax-name {
+  .parallax-figure {
     transform: none;
-  }
-}
-
-/* The name fades in on load (no rise, so it doesn't fight the parallax). */
-.fade-in {
-  animation: fade-in 1.2s ease both;
-}
-@keyframes fade-in {
-  from {
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .fade-in {
-    animation: none;
   }
 }
 

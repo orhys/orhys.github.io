@@ -1,9 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Covered_By_Your_Grace } from "next/font/google";
 import "./globals.css";
-
-// Handwritten capitals for the greeting. A stand-in until it can be traced from Orhys's own handwriting.
-const hand = Covered_By_Your_Grace({ variable: "--ff-hand", subsets: ["latin"], weight: "400" });
 
 export const metadata: Metadata = {
   title: "Orhys Brown",
@@ -16,7 +12,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${hand.variable} antialiased`}>
+    <html lang="en" className="antialiased">
       <body>{children}</body>
     </html>
   );

@@ -23,7 +23,18 @@ export default function HomePage() {
       </div>
 
       <div className="fade-up md:order-1 md:text-right" style={delay(0.15)}>
-        <h1 className="mb-3 font-[family-name:var(--ff-hand)] text-[2.75rem] leading-none tracking-[0.02em] uppercase md:text-[3.25rem]">{about.greeting}</h1>
+        {/* Orhys's own handwriting, traced from a photo (scripts/trace-handwriting.py). */}
+        <h1 className="mb-4">
+          <Image
+            src="/handwriting/hey-im-orhys.svg"
+            alt={about.greeting}
+            width={1887}
+            height={318}
+            unoptimized
+            loading="eager"
+            className="inline-block h-11 w-auto md:h-[3.25rem]"
+          />
+        </h1>
         <p className={muted}>{about.role}</p>
         <p className={muted}>{about.place}</p>
       </div>

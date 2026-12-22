@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://orhys.github.io"),
   title: "Orhys Brown",
   description: "Orhys Brown, Software Engineer in New York. I bring designs to life in code: design systems, and the checkout and listing flows where money changes hands.",
 };

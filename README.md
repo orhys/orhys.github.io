@@ -1,6 +1,6 @@
 # orhys-portfolio-2
 
-Orhys Brown's portfolio, dead simple: one screen with just the illustration, centred on black. It fades up on load. The handwritten greeting (`public/handwriting/hey-im-orhys.svg`, traced from a photo by `scripts/trace-handwriting.py`) is kept for later. Work, experience, stack and contact are still in `src/content/site.ts` but not on the page for now. Next.js (App Router, TypeScript, Tailwind CSS v4), deployed on Vercel. No web fonts, no client-side JavaScript of its own.
+Orhys Brown's portfolio, dead simple: one screen with just the illustration, centred on black. It fades up on load. The handwritten greeting (`public/handwriting/hey-im-orhys.svg`, traced from a photo by `scripts/trace-handwriting.py`) is kept for later. Work, experience, stack and contact are still in `src/content/site.ts` but not on the page for now. Next.js (App Router, TypeScript, Tailwind CSS v4), published as a static site on GitHub Pages at https://orhys.github.io. No web fonts, no client-side JavaScript of its own.
 
 - Page: `src/app/page.tsx`
 - Copy: `src/content/site.ts` (facts from orhys.com v1)
@@ -15,6 +15,10 @@ npm run lint
 npm run build   # the page prerenders as static
 ```
 
-## Deploy on Vercel
+## Deploy (GitHub Pages)
 
-Import the GitHub repo in Vercel. The defaults work: framework preset Next.js, root directory is the repo root, no environment variables.
+The site is a static export (`output: "export"` in `next.config.ts`): `npm run build` writes plain HTML, CSS and JS to `out/`. Every push to `main` runs `.github/workflows/deploy.yml`, which builds and publishes `out/` to https://orhys.github.io. You can also run it by hand from the Actions tab.
+
+One-time setup: Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+
+Static-export limits: no image optimisation (images are served as they are, so keep them small), no server code, and `cacheComponents` / `partialPrefetching` stay off.

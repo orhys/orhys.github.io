@@ -54,11 +54,33 @@ body {
 }
 
 /* The panel's sideways pages: swipe or scroll, no visible scrollbar. */
-.panel-scroller {
-  scrollbar-width: none;
+/* SectionNav's row of jump links. --bar is the navbar's height (set from JS;
+   these are MUI's Toolbar heights until then). Once the row sticks under
+   the navbar it turns solid black, like the navbar, so text scrolling
+   under the two never shows through. */
+:root {
+  --bar: 56px;
 }
-.panel-scroller::-webkit-scrollbar {
-  display: none;
+@media (min-width: 600px) {
+  :root {
+    --bar: 64px;
+  }
+}
+.section-nav {
+  transition: background-color 0.2s, border-color 0.2s;
+  border-bottom: 1px solid transparent;
+}
+.section-nav[data-stuck] {
+  background: #000;
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+.section-nav-bar {
+  transition: transform 0.3s ease, width 0.3s ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .section-nav-bar {
+    transition: none;
+  }
 }
 
 /* Hand-drawn swipe-up hint (SwipeHint.tsx). Each stroke has pathLength 1, so

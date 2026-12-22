@@ -58,7 +58,7 @@ export function Navbar() {
         position="fixed"
         color="transparent"
         elevation={0}
-        sx={{ backgroundImage: "none", bgcolor: "rgba(0, 0, 0, 0.6)", backdropFilter: "blur(12px)" }}
+        sx={{ backgroundImage: "none", bgcolor: "#000" }}
       >
         <Toolbar sx={{ px: { xs: 2, sm: 3, md: 4 } }}>
           <Typography

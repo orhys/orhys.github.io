@@ -14,7 +14,12 @@ const theme = createTheme({
   },
   typography: {
     fontFamily: 'var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace',
-    button: { textTransform: "none", fontWeight: 500, letterSpacing: 0 },
+    // Thin: Light (300) for text and links, Medium (500) for the name.
+    fontWeightLight: 300,
+    fontWeightRegular: 300,
+    fontWeightMedium: 500,
+    fontWeightBold: 500,
+    button: { textTransform: "none", fontWeight: 300, letterSpacing: 0 },
   },
 });
 

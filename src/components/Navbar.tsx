@@ -64,7 +64,7 @@ export function Navbar() {
           <Typography
             component="a"
             href="/"
-            sx={{ flexGrow: 1, fontWeight: 700, fontSize: "1.05rem", color: "inherit", textDecoration: "none" }}
+            sx={{ flexGrow: 1, fontWeight: 500, fontSize: "1.05rem", color: "inherit", textDecoration: "none" }}
           >
             {about.name}
           </Typography>
@@ -113,7 +113,7 @@ export function Navbar() {
         }}
       >
         <Box sx={{ display: "flex", alignItems: "center", justifyContent: "space-between", px: 2, minHeight: 56 }}>
-          <Typography sx={{ fontWeight: 700 }}>{about.name}</Typography>
+          <Typography sx={{ fontWeight: 500 }}>{about.name}</Typography>
           <IconButton color="inherit" edge="end" aria-label="Close menu" onClick={close}>
             <CloseIcon />
           </IconButton>

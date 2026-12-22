@@ -10,7 +10,7 @@ import "./globals.css";
 // Google). Exposed as --font-plex-mono (Tailwind already defines --font-mono).
 const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400", "500", "700"],
+  weight: ["300", "500"], // Light for text, Medium for the name
   display: "swap",
   variable: "--font-plex-mono",
 });

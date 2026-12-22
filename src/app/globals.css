@@ -7,12 +7,13 @@
   color-scheme: dark;
 }
 
-/* IBM Plex Mono (layout.tsx), one size, white on black. */
+/* IBM Plex Mono Light (layout.tsx), one size, white on black. */
 body {
   margin: 0;
   background: #000;
   color: #fff;
   font-family: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-weight: 300;
   font-size: 15px;
   line-height: 1.6;
 }

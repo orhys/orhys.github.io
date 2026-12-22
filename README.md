@@ -1,12 +1,10 @@
 # orhys-portfolio-2
 
-Orhys Brown's portfolio: a single Next.js page (App Router, TypeScript, Tailwind CSS v4) that shows one illustration, centered. Made to deploy on Vercel.
+Orhys Brown's portfolio: one simple page on black. Next.js (App Router, TypeScript, Tailwind CSS v4), made to deploy on Vercel. Server-rendered only: no client-side JavaScript of its own.
 
-- Page: `src/app/page.tsx`
-- Image: `public/illustration/pose-0.webp` (walking and waving), generated with Weave (Nano Banana 3) from reference photos and cut out on a transparent background
-- Solid black background in light and dark mode
-
-The earlier full version (intro, WebGL hero, projects, career line, contact) is commit `7840076`.
+- Layout: the illustration holds the left half on desktop (top of the page on phones); a short text column beside it with name and role, one line about the work, then Work, Experience, Stack and Contact.
+- Copy: `src/content/site.ts`
+- Image: `public/illustration/pose-0.webp`, generated with Weave (Nano Banana 3) from reference photos and cut out.
 
 ## Run it
 

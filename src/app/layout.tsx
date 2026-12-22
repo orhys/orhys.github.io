@@ -1,9 +1,19 @@
 import type { Metadata, Viewport } from "next";
+import { IBM_Plex_Mono } from "next/font/google";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import { ThemeProvider } from "@mui/material/styles";
 import { Navbar } from "@/components/Navbar";
 import theme from "@/theme";
 import "./globals.css";
+
+// IBM Plex Mono, self-hosted by next/font at build time (no requests to
+// Google). Exposed as --font-plex-mono (Tailwind already defines --font-mono).
+const plexMono = IBM_Plex_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "700"],
+  display: "swap",
+  variable: "--font-plex-mono",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://orhys.github.io"),
@@ -17,7 +27,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="antialiased">
+    <html lang="en" className={`antialiased ${plexMono.variable}`}>
       <body>
         {/* Material UI: styles go in @layer mui (see globals.css), so Tailwind
             utilities still win; the cache provider writes them into the

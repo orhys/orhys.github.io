@@ -3,7 +3,7 @@
 import { createTheme } from "@mui/material/styles";
 
 // Material UI theme: dark, black and white to match the page, and the same
-// system font as the body (the site loads no web fonts).
+// font as the body: IBM Plex Mono (loaded in layout.tsx).
 const theme = createTheme({
   palette: {
     mode: "dark",
@@ -13,7 +13,7 @@ const theme = createTheme({
     divider: "rgba(255, 255, 255, 0.12)",
   },
   typography: {
-    fontFamily: 'ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif',
+    fontFamily: 'var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, Consolas, monospace',
     button: { textTransform: "none", fontWeight: 500, letterSpacing: 0 },
   },
 });
